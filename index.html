@@ -3,403 +3,265 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ayush Govind — ML & Data Science</title>
-  <meta name="description" content="Portfolio of Ayush Govind — ML and Data Science graduate student at UC San Diego with experience in medical imaging, multimodal learning, and AI systems." />
+  <title>Ayush Govind</title>
+  <meta name="description" content="Ayush Govind — M.S. Data Science student at UC San Diego researching model interpretability, concept bottleneck models, and explanation faithfulness." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg: #0b0f14;
-      --bg-soft: #11161d;
       --card: #151c25;
       --border: #232d3a;
       --text: #e6edf3;
       --muted: #94a3b8;
       --accent: #4cc9f0;
       --accent-2: #7c6cf0;
-      --max-w: 1080px;
+      --max-w: 760px;
     }
     * { margin: 0; padding: 0; box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
     body {
-      background: var(--bg);
+      background:
+        radial-gradient(ellipse 60% 40% at 80% 0%, rgba(76, 201, 240, 0.07), transparent),
+        radial-gradient(ellipse 50% 30% at 10% 30%, rgba(124, 108, 240, 0.05), transparent),
+        var(--bg);
+      background-repeat: no-repeat;
       color: var(--text);
       font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
-      line-height: 1.6;
+      font-size: 16px;
+      line-height: 1.65;
       -webkit-font-smoothing: antialiased;
     }
     .mono { font-family: "JetBrains Mono", monospace; }
     a { color: var(--accent); text-decoration: none; }
     a:hover { text-decoration: underline; }
-    .container { max-width: var(--max-w); margin: 0 auto; padding: 0 24px; }
+    .container { max-width: var(--max-w); margin: 0 auto; padding: 72px 24px 40px; }
 
-    /* Nav */
-    nav {
-      position: sticky; top: 0; z-index: 100;
-      background: rgba(11, 15, 20, 0.85);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
+    /* Header */
+    header { display: flex; align-items: center; justify-content: space-between; gap: 32px; margin-bottom: 48px; }
+    header img {
+      width: 140px; height: 140px; flex-shrink: 0;
+      border-radius: 50%; object-fit: cover;
+      border: 2px solid var(--border);
     }
-    .nav-inner {
-      display: flex; align-items: center; justify-content: space-between;
-      height: 60px;
+    h1 { font-size: 2.2rem; font-weight: 800; letter-spacing: -0.03em; line-height: 1.15; }
+    .role { color: var(--muted); font-weight: 500; margin: 4px 0 14px; }
+    .links { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 0.85rem; }
+    @media (max-width: 560px) {
+      header { flex-direction: column-reverse; align-items: flex-start; gap: 20px; }
+      header img { width: 112px; height: 112px; }
     }
-    .nav-logo { font-weight: 700; font-size: 1.05rem; color: var(--text); }
-    .nav-logo span { color: var(--accent); }
-    .nav-links { display: flex; gap: 28px; list-style: none; }
-    .nav-links a { color: var(--muted); font-size: 0.92rem; font-weight: 500; }
-    .nav-links a:hover { color: var(--text); text-decoration: none; }
-
-    /* Hero */
-    header {
-      padding: 110px 0 90px;
-      background:
-        radial-gradient(ellipse 60% 50% at 70% 10%, rgba(76, 201, 240, 0.08), transparent),
-        radial-gradient(ellipse 50% 40% at 20% 80%, rgba(124, 108, 240, 0.07), transparent);
-    }
-    .hero-kicker {
-      color: var(--accent); font-size: 0.95rem; font-weight: 500;
-      margin-bottom: 16px;
-    }
-    h1 {
-      font-size: clamp(2.4rem, 6vw, 4rem);
-      font-weight: 800; letter-spacing: -0.03em; line-height: 1.1;
-      margin-bottom: 18px;
-    }
-    .hero-sub {
-      font-size: clamp(1.15rem, 2.5vw, 1.5rem);
-      color: var(--muted); font-weight: 500; margin-bottom: 24px;
-      max-width: 640px;
-    }
-    .hero-desc { color: var(--muted); max-width: 620px; margin-bottom: 36px; }
-    .hero-cta { display: flex; gap: 14px; flex-wrap: wrap; }
-    .btn {
-      display: inline-flex; align-items: center; gap: 8px;
-      padding: 11px 22px; border-radius: 8px; font-weight: 600; font-size: 0.95rem;
-      transition: transform 0.15s, box-shadow 0.15s;
-    }
-    .btn:hover { text-decoration: none; transform: translateY(-2px); }
-    .btn-primary {
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      color: #0b0f14;
-    }
-    .btn-primary:hover { box-shadow: 0 8px 24px rgba(76, 201, 240, 0.25); }
-    .btn-ghost { border: 1px solid var(--border); color: var(--text); }
-    .btn-ghost:hover { border-color: var(--accent); }
 
     /* Sections */
-    section { padding: 72px 0; }
-    section:nth-of-type(even) { background: var(--bg-soft); }
-    .section-title {
-      font-size: 1.6rem; font-weight: 700; letter-spacing: -0.02em;
-      margin-bottom: 8px;
+    section { margin-bottom: 44px; }
+    h2 {
+      font-size: 1.25rem; font-weight: 700; letter-spacing: -0.01em;
+      padding-bottom: 6px; margin-bottom: 18px;
+      border-bottom: 1px solid var(--border);
     }
-    .section-title::before { content: "# "; color: var(--accent); font-weight: 500; }
-    .section-sub { color: var(--muted); margin-bottom: 40px; }
+    h2::before { content: "# "; color: var(--accent); font-weight: 500; }
+    p + p { margin-top: 12px; }
+    .about p { color: #c9d4df; }
 
-    /* Timeline / experience cards */
-    .card {
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: 12px; padding: 28px;
-      transition: border-color 0.2s, transform 0.2s;
-    }
-    .card:hover { border-color: rgba(76, 201, 240, 0.4); transform: translateY(-3px); }
-    .stack { display: flex; flex-direction: column; gap: 20px; }
-    .card-head {
-      display: flex; justify-content: space-between; align-items: baseline;
-      gap: 12px; flex-wrap: wrap; margin-bottom: 4px;
-    }
-    .card-title { font-size: 1.15rem; font-weight: 700; }
-    .card-org { color: var(--accent); font-weight: 600; font-size: 0.95rem; }
-    .card-date { color: var(--muted); font-size: 0.85rem; white-space: nowrap; }
-    .card ul { margin: 12px 0 0 18px; color: var(--muted); }
-    .card li { margin-bottom: 8px; }
-    .card li::marker { color: var(--accent); }
-    .badge {
-      display: inline-block; padding: 3px 10px; border-radius: 999px;
-      font-size: 0.75rem; font-weight: 600;
-      background: rgba(124, 108, 240, 0.15); color: #a99ef5;
-      border: 1px solid rgba(124, 108, 240, 0.3);
-      margin-left: 8px; vertical-align: middle;
-    }
+    /* News */
+    .news ul { list-style: none; }
+    .news li { display: flex; gap: 14px; padding: 4px 0; }
+    .date { color: var(--accent); font-size: 0.82rem; white-space: nowrap; padding-top: 2px; min-width: 70px; }
 
-    /* Projects grid */
-    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-    @media (max-width: 760px) { .grid { grid-template-columns: 1fr; } }
-    .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
-    .tag {
-      font-family: "JetBrains Mono", monospace; font-size: 0.72rem;
-      padding: 3px 9px; border-radius: 6px;
-      background: rgba(76, 201, 240, 0.1); color: var(--accent);
-      border: 1px solid rgba(76, 201, 240, 0.2);
-    }
+    /* Entries (projects / experience) */
+    .entry { margin-bottom: 22px; }
+    .entry:last-child { margin-bottom: 0; }
+    .entry-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+    .entry-title { font-weight: 600; }
+    .entry-when { color: var(--muted); font-size: 0.8rem; white-space: nowrap; }
+    .entry-org { color: var(--accent); font-size: 0.92rem; font-weight: 500; }
+    .entry-desc { color: var(--muted); font-size: 0.93rem; margin-top: 4px; }
+    .highlight { color: #a99ef5; font-weight: 600; }
 
-    /* Skills */
-    .skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-    @media (max-width: 860px) { .skills-grid { grid-template-columns: 1fr; } }
-    .skill-group h3 {
-      font-size: 0.85rem; font-weight: 600; text-transform: uppercase;
-      letter-spacing: 0.08em; color: var(--muted); margin-bottom: 14px;
-    }
-    .chips { display: flex; flex-wrap: wrap; gap: 8px; }
-    .chip {
-      padding: 6px 13px; border-radius: 8px; font-size: 0.85rem; font-weight: 500;
-      background: var(--card); border: 1px solid var(--border); color: var(--text);
-      transition: border-color 0.2s;
-    }
-    .chip:hover { border-color: var(--accent); }
+    .entry:not(:has(.entry-desc, .authors)) { margin-bottom: 10px; }
 
-    /* Education */
-    .edu-row {
-      display: flex; justify-content: space-between; align-items: baseline;
-      gap: 12px; flex-wrap: wrap;
-    }
-    .gpa {
-      font-family: "JetBrains Mono", monospace; font-size: 0.85rem;
-      color: var(--accent);
-    }
-    .edu-detail { color: var(--muted); font-size: 0.9rem; margin-top: 8px; }
+    /* Publications */
+    .authors { color: var(--muted); font-size: 0.93rem; }
+    .authors strong { color: var(--text); font-weight: 600; }
+    .venue { font-size: 0.9rem; font-style: italic; color: #c9d4df; }
+    .venue .highlight { font-style: normal; }
 
-    /* Contact / footer */
-    .contact-box { text-align: center; padding: 20px 0; }
-    .contact-box h2 { font-size: 2rem; font-weight: 800; margin-bottom: 14px; letter-spacing: -0.02em; }
-    .contact-box p { color: var(--muted); max-width: 520px; margin: 0 auto 32px; }
     footer {
       border-top: 1px solid var(--border);
-      padding: 28px 0; text-align: center; color: var(--muted); font-size: 0.85rem;
-    }
-
-    /* Reveal animation */
-    .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.6s ease, transform 0.6s ease; }
-    .reveal.visible { opacity: 1; transform: none; }
-    @media (prefers-reduced-motion: reduce) {
-      .reveal { opacity: 1; transform: none; transition: none; }
-      html { scroll-behavior: auto; }
+      margin-top: 56px; padding-top: 20px;
+      color: var(--muted); font-size: 0.82rem;
     }
   </style>
 </head>
 <body>
+<div class="container">
 
-<nav>
-  <div class="container nav-inner">
-    <a href="#" class="nav-logo">ayush<span>.govind</span></a>
-    <ul class="nav-links">
-      <li><a href="#experience">Experience</a></li>
-      <li><a href="#projects">Projects</a></li>
-      <li><a href="#skills">Skills</a></li>
-      <li><a href="#education">Education</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
-  </div>
-</nav>
-
-<header>
-  <div class="container">
-    <p class="hero-kicker mono">Hi, my name is</p>
-    <h1>Ayush Govind.</h1>
-    <p class="hero-sub">I design, train, and deploy models that solve real-world problems.</p>
-    <p class="hero-desc">
-      ML and Data Science graduate student at UC San Diego with applied research experience in
-      medical imaging, multimodal learning, and AI systems — spanning model development,
-      benchmarking, and end-to-end deployment across research and industry settings.
-    </p>
-    <div class="hero-cta">
-      <a class="btn btn-primary" href="#projects">View my work</a>
-      <a class="btn btn-ghost" href="mailto:aygovind@ucsd.edu">Get in touch</a>
-    </div>
-  </div>
-</header>
-
-<section id="experience">
-  <div class="container">
-    <h2 class="section-title">Experience</h2>
-    <p class="section-sub">Where I've worked and what I shipped.</p>
-    <div class="stack">
-      <div class="card reveal">
-        <div class="card-head">
-          <div>
-            <div class="card-title">Associate AI Engineer</div>
-            <div class="card-org">Philips · Bangalore, India</div>
-          </div>
-          <div class="card-date">Oct 2024 – Aug 2025</div>
-        </div>
-        <ul>
-          <li>Developed a custom CNN-Regression architecture for mapping images to angles with 97% accuracy.</li>
-          <li>Built a novel, lightweight OCR algorithm using traditional image processing methods.</li>
-          <li>Submitted a patent for a grooming assistance system using face landmark detection and hair segmentation models to provide detailed guidance and feedback to users.</li>
-        </ul>
-      </div>
-      <div class="card reveal">
-        <div class="card-head">
-          <div>
-            <div class="card-title">R&amp;D Intern</div>
-            <div class="card-org">Philips · Bangalore, India</div>
-          </div>
-          <div class="card-date">Jan 2024 – Jul 2024</div>
-        </div>
-        <ul>
-          <li>Created a MedSAM-based foundation model for semantic segmentation of 40 cardiac structures in fetal ultrasound images across 5 view planes — mean Dice score of 80%.</li>
-          <li>Benchmarked nnU-Net, U-Mamba, and YOLOv8 through extensive experimentation.</li>
-          <li>Trained an HR-Net-based pose-estimation model on a manually curated dataset for cardiac biometry.</li>
-        </ul>
+  <header>
+    <div>
+      <h1>Ayush Govind</h1>
+      <p class="role">M.S. Data Science · UC San Diego</p>
+      <div class="links mono">
+        <a href="mailto:aygovind@ucsd.edu">Email</a>
+        <a href="assets/Ayush_Govind_CV.pdf" target="_blank" rel="noopener">CV</a>
+        <a href="https://github.com/aygovind" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/ayush-govind-a0784b210/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://x.com/AyushGovin61952" target="_blank" rel="noopener">Twitter</a>
       </div>
     </div>
-  </div>
-</section>
+    <img src="assets/photo.jpg" alt="Ayush Govind" onerror="this.style.display='none'" />
+  </header>
 
-<section id="projects">
-  <div class="container">
-    <h2 class="section-title">Projects</h2>
-    <p class="section-sub">Selected research and hackathon work.</p>
-    <div class="grid">
-      <div class="card reveal">
-        <div class="card-head">
-          <div>
-            <div class="card-title">Allerion <span class="badge">🏆 Best Innovation</span></div>
-            <div class="card-org">UCSD DataHacks 2026</div>
-          </div>
-          <div class="card-date">Apr 2026</div>
-        </div>
-        <ul>
-          <li>AI/ML-driven allergy risk prediction platform fusing API data, geospatial indexing, phenology-based forecasting, and LLM-generated explanations for personalized environmental health insights.</li>
-          <li>Engineered a data pipeline with the Google Pollen API, iNaturalist, H3, and FastAPI to model localized pollen exposure and generate map-based forecasts with interpretable recommendations.</li>
-          <li>Won Best Innovation with Google Build With AI at DataHacks 2026.</li>
-        </ul>
-        <div class="tags">
-          <span class="tag">Python</span><span class="tag">React</span><span class="tag">Gemini</span>
-          <span class="tag">Firestore</span><span class="tag">Cloud Run</span><span class="tag">FastAPI</span>
-        </div>
-      </div>
-      <div class="card reveal">
-        <div class="card-head">
-          <div>
-            <div class="card-title">Retinopathy of Prematurity Detection</div>
-            <div class="card-org">Centre for Pattern Recognition</div>
-          </div>
-          <div class="card-date">May 2023 – May 2024</div>
-        </div>
-        <ul>
-          <li>Led a team of four collaborating with Narayana Nethralaya Hospitals to train models for ROP diagnosis.</li>
-          <li>Processed over 500 GB of retinal fundus image data from 2,300 patients across Karnataka.</li>
-          <li>Fine-tuned EfficientNet models for three classification tasks: 93% (Stage), 85% (Plus-Disease), and 78% (Treatment-Decision) accuracy.</li>
-        </ul>
-        <div class="tags">
-          <span class="tag">PyTorch</span><span class="tag">EfficientNet</span><span class="tag">Medical Imaging</span>
-          <span class="tag">Computer Vision</span>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="skills">
-  <div class="container">
-    <h2 class="section-title">Skills</h2>
-    <p class="section-sub">Tools and areas I work in.</p>
-    <div class="skills-grid">
-      <div class="skill-group reveal">
-        <h3>Languages</h3>
-        <div class="chips">
-          <span class="chip">Python</span><span class="chip">C/C++</span><span class="chip">Java</span>
-          <span class="chip">SQL</span><span class="chip">JavaScript</span><span class="chip">TypeScript</span>
-          <span class="chip">R</span><span class="chip">MATLAB</span>
-        </div>
-      </div>
-      <div class="skill-group reveal">
-        <h3>ML &amp; Frameworks</h3>
-        <div class="chips">
-          <span class="chip">PyTorch</span><span class="chip">TensorFlow</span><span class="chip">OpenCV</span>
-          <span class="chip">Scikit-learn</span><span class="chip">NumPy</span><span class="chip">Pandas</span>
-          <span class="chip">Matplotlib</span><span class="chip">LangChain</span><span class="chip">CUDA</span>
-        </div>
-      </div>
-      <div class="skill-group reveal">
-        <h3>Infrastructure</h3>
-        <div class="chips">
-          <span class="chip">AWS</span><span class="chip">Microsoft Azure</span><span class="chip">Docker</span>
-          <span class="chip">Kubernetes</span><span class="chip">Hadoop</span><span class="chip">Git</span>
-        </div>
-      </div>
-    </div>
-    <div class="skill-group reveal" style="margin-top: 28px;">
-      <h3>Research Areas</h3>
-      <div class="chips">
-        <span class="chip">Computer Vision</span><span class="chip">Medical Imaging</span>
-        <span class="chip">LLMs</span><span class="chip">NLP</span><span class="chip">Neural Networks</span>
-        <span class="chip">Mechanistic Interpretability</span>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="education">
-  <div class="container">
-    <h2 class="section-title">Education</h2>
-    <p class="section-sub">Academic background.</p>
-    <div class="stack">
-      <div class="card reveal">
-        <div class="edu-row">
-          <div>
-            <div class="card-title">University of California, San Diego</div>
-            <div class="card-org">M.S. Data Science</div>
-          </div>
-          <div style="text-align: right;">
-            <div class="card-date">Jan 2026 – Jun 2027</div>
-            <div class="gpa">GPA 4.0</div>
-          </div>
-        </div>
-        <p class="edu-detail">Relevant coursework: ML Systems, Statistical Modelling, Machine Learning, Numerical Linear Algebra</p>
-      </div>
-      <div class="card reveal">
-        <div class="edu-row">
-          <div>
-            <div class="card-title">PES University</div>
-            <div class="card-org">B.Tech Computer Science</div>
-          </div>
-          <div style="text-align: right;">
-            <div class="card-date">Dec 2020 – May 2024</div>
-            <div class="gpa">GPA 3.9</div>
-          </div>
-        </div>
-        <p class="edu-detail">Relevant coursework: Reinforcement Learning, Big Data, Data Analytics, Database Management Systems</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="contact">
-  <div class="container contact-box reveal">
-    <h2>Let's connect</h2>
+  <section class="about">
+    <h2>About</h2>
     <p>
-      I'm open to internships, research collaborations, and interesting ML problems.
-      The fastest way to reach me is email.
+      I'm an M.S. Data Science student at UC San Diego working with
+      <a href="https://lilywenglab.github.io/" target="_blank" rel="noopener">Prof. Lily Weng</a>
+      on interpretability. I want to know what models are <em>actually</em> doing, and whether the
+      explanations we get from them are telling the truth. Right now that means building concept bottleneck
+      models that discover their own concepts with sparse autoencoders, and stress-testing the automated
+      metrics we use to judge explanations (spoiler: they often reward the wrong thing). Before this, I
+      shipped vision models at Philips and worked on medical imaging, from fetal heart ultrasound
+      to retinopathy screening.
     </p>
-    <div class="hero-cta" style="justify-content: center;">
-      <a class="btn btn-primary" href="mailto:aygovind@ucsd.edu">aygovind@ucsd.edu</a>
-      <a class="btn btn-ghost" href="https://www.linkedin.com/in/ayush-govind-a0784b210/" target="_blank" rel="noopener">LinkedIn</a>
-      <a class="btn btn-ghost" href="https://github.com/aygovind" target="_blank" rel="noopener">GitHub</a>
+  </section>
+
+  <section class="news">
+    <h2>News</h2>
+    <ul>
+      <li><span class="date mono">10/2026</span><span>Our paper on autointerp simulation scores was accepted to the <span class="highlight">NeurIPS 2026</span> Workshop on Interpretability as a Science.</span></li>
+      <li><span class="date mono">09/2026</span><span>Our work on recovering internal command interfaces for agents was accepted to the <span class="highlight">SOSP 2026</span> poster session.</span></li>
+      <li><span class="date mono">09/2026</span><span>TAing DSC 210: Numerical Linear Algebra at UCSD.</span></li>
+      <li><span class="date mono">04/2026</span><span>Joined Prof. Lily Weng's lab at UCSD.</span></li>
+      <li><span class="date mono">04/2026</span><span>Our project Allerion won Best Innovation with Google Build With AI at UCSD DataHacks 2026.</span></li>
+      <li><span class="date mono">01/2026</span><span>Started my M.S. in Data Science at UC San Diego.</span></li>
+    </ul>
+  </section>
+
+  <section class="pubs">
+    <h2>Publications</h2>
+
+    <div class="entry">
+      <div class="entry-title">Autointerp Simulation Scores Track Token Naming, Not Explanation Truth</div>
+      <div class="authors"><strong>Ayush Satish Govind</strong>, Prince Modi, and Ishit Gulati</div>
+      <div class="venue">NeurIPS 2026 Workshop on Interpretability as a Science.</div>
     </div>
-  </div>
-</section>
 
-<footer>
-  <div class="container">
-    © 2026 Ayush Govind · San Diego, CA · Built with plain HTML &amp; CSS
-  </div>
-</footer>
+    <div class="entry">
+      <div class="entry-title">Recovering Internal Command Interfaces from Applications for Direct Agent Invocation</div>
+      <div class="authors">Prince Modi, Varad Kottawar, and <strong>Ayush Satish Govind</strong></div>
+      <div class="venue">SOSP 2026 Poster Session.</div>
+    </div>
 
-<script>
-  const observer = new IntersectionObserver((entries) => {
-    for (const entry of entries) {
-      if (entry.isIntersecting) {
-        entry.target.classList.add("visible");
-        observer.unobserve(entry.target);
-      }
-    }
-  }, { threshold: 0.12 });
-  document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
-</script>
+    <div class="entry">
+      <div class="entry-title">Deep Learning for Classifying Stages of Retinopathy of Prematurity</div>
+      <div class="authors"><strong>Ayush Satish Govind</strong>, Atharva Gadad, Dhruv Jyoti Garodia, Ayush Gupta, Anand Vinekar, and Gowri Srinivasa</div>
+      <div class="venue">IEEE AMATHE 2024. <span class="highlight">(Best Paper Award)</span></div>
+    </div>
+  </section>
 
+  <section>
+    <h2>Research</h2>
+
+    <div class="entry">
+      <div class="entry-head">
+        <span class="entry-title">SAGE-CBM: Faithful Concept-Based Explanations</span>
+        <span class="entry-when mono">Apr 2026 – Present</span>
+      </div>
+      <div class="entry-org">UC San Diego · advised by Prof. Lily Weng</div>
+      <p class="entry-desc">
+        An open-vocabulary concept bottleneck model that uses a sparse autoencoder to discover visual traits
+        from ViT patches. Beats the strongest competing CBM by 1.5–3.9 points on CUB-200, Insects 2, and
+        DF20-Mini. Manuscript in preparation.
+      </p>
+    </div>
+
+    <div class="entry">
+      <div class="entry-head">
+        <span class="entry-title">Automated Interpretability Evaluation</span>
+        <span class="entry-when mono">Jun – Sep 2026</span>
+      </div>
+      <div class="entry-org">Independent research with Prince Modi and Ishit Gulati</div>
+      <p class="entry-desc">
+        A controlled 2&times;2 study on Gemma-2-2B SAE latents showing that simulation scores reward naming the
+        trigger token (+0.305) while barely moving when the explanation is wrong (+0.021).
+      </p>
+    </div>
+
+    <div class="entry">
+      <div class="entry-head">
+        <span class="entry-title">Retinopathy of Prematurity Detection</span>
+        <span class="entry-when mono">May 2023 – May 2024</span>
+      </div>
+      <div class="entry-org">Centre for Pattern Recognition, PES University · advised by Prof. Gowri Srinivasa</div>
+      <p class="entry-desc">
+        Led a four-person team with Narayana Nethralaya Hospitals on 500 GB of retinal images from 2,300 patients;
+        EfficientNet models reached 93% (stage), 85% (plus disease), and 78% (treatment decision) accuracy.
+      </p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Experience</h2>
+
+    <div class="entry">
+      <div class="entry-head">
+        <span class="entry-title">Associate AI Engineer, Philips</span>
+        <span class="entry-when mono">Oct 2024 – Aug 2025</span>
+      </div>
+      <p class="entry-desc">Image-to-angle CNN (97% accuracy), a lightweight OCR pipeline, and a patent application for a grooming-assistance system.</p>
+    </div>
+
+    <div class="entry">
+      <div class="entry-head">
+        <span class="entry-title">AI/ML Intern, Kanasu Labs</span>
+        <span class="entry-when mono">Aug – Sep 2024</span>
+      </div>
+      <p class="entry-desc">LangChain chatbot for symptom checking and risk assessment in cardio-renal-metabolic care.</p>
+    </div>
+
+    <div class="entry">
+      <div class="entry-head">
+        <span class="entry-title">R&amp;D Intern, Philips</span>
+        <span class="entry-when mono">Jan – Jul 2024</span>
+      </div>
+      <p class="entry-desc">MedSAM segmentation of 40 fetal cardiac structures (80% mean Dice) and an HRNet landmark model for cardiac measurements.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Teaching</h2>
+    <div class="entry">
+      <div class="entry-head">
+        <span><span class="entry-title">TA, DSC 210: Numerical Linear Algebra</span>, UC San Diego</span>
+        <span class="entry-when mono">Fall 2026</span>
+      </div>
+    </div>
+    <div class="entry">
+      <div class="entry-head">
+        <span><span class="entry-title">TA, AI/ML in Cybersecurity</span>, PES University</span>
+        <span class="entry-when mono">Fall 2023</span>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Education</h2>
+    <div class="entry">
+      <div class="entry-head">
+        <span><span class="entry-title">M.S., Data Science</span>, University of California, San Diego</span>
+        <span class="entry-when mono">2026 – 2027</span>
+      </div>
+    </div>
+    <div class="entry">
+      <div class="entry-head">
+        <span><span class="entry-title">B.Tech, Computer Science &amp; Engineering</span>, PES University</span>
+        <span class="entry-when mono">2020 – 2024</span>
+      </div>
+    </div>
+  </section>
+
+  <footer>© 2026 Ayush Govind</footer>
+
+</div>
 </body>
 </html>
